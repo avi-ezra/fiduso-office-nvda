@@ -114,7 +114,8 @@
     },
     {
       "action": "type",
-      "text": "7"
+      "text": "7",
+      "settleMs": 1800
     },
     {
       "action": "probe",
@@ -126,7 +127,8 @@
     },
     {
       "action": "press",
-      "key": "F2"
+      "key": "F2",
+      "settleMs": 1800
     },
     {
       "action": "probe",
