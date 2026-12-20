@@ -55,6 +55,7 @@ function safe(f) {
       const settle = s.settleMs ?? 900;
       await nvda.clearSpokenPhraseLog();
       let error = null;
+      let probe = null;
       try {
         switch (s.action) {
           case 'goto':
@@ -69,14 +70,33 @@ function safe(f) {
             await nvda.type(s.text);
             break;
           case 'clickCanvas': {
-            // הקלקה על קנבס העורך (בתוך מסגרת הרנדרר) כדי שהמיקוד יהיה בעורך לפני הקשות מקשים
+            // הקלקה על אזור הציור של העורך (בתוך מסגרת הרנדרר) כדי שהמיקוד יהיה בעורך לפני הקשות מקשים.
+            // בגיליון אין תמיד canvas, לכן יש חלופות לפי סדר.
             let fr = null;
             for (let k = 0; k < 60 && !fr; k++) {
               fr = page.frames().find((f) => f.url().includes('office-renderer')) || null;
               if (!fr) await sleep(1000);
             }
             if (!fr) throw new Error('no renderer frame');
-            await fr.locator('canvas').first().click({ position: { x: s.x ?? 200, y: s.y ?? 300 }, timeout: 30000 });
+            const pos = { x: s.x ?? 200, y: s.y ?? 300 };
+            let done = false;
+            for (const sel of s.selector ? [s.selector] : ['canvas', '[role=grid]', '[tabindex]', 'body']) {
+              const loc = fr.locator(sel).first();
+              if (await loc.count()) { await loc.click({ position: pos, timeout: 15000 }); done = true; break; }
+            }
+            if (!done) throw new Error('nothing to click in renderer frame');
+            break;
+          }
+          case 'probe': {
+            // רישום מצב המיקוד והאלמנטים במסגרת הרנדרר, לאבחון (לא נאמר בדיבור)
+            const fr = page.frames().find((f) => f.url().includes('office-renderer'));
+            const top = await page.evaluate(() => { const a = document.activeElement; return a ? a.tagName + '#' + a.id : null; });
+            const inner = fr ? await fr.evaluate(() => {
+              const a = document.activeElement;
+              const c = (q) => document.querySelectorAll(q).length;
+              return { active: a ? a.tagName + '#' + a.id + '[' + (a.getAttribute('role') || '') + ']' : null, hasFocus: document.hasFocus(), canvas: c('canvas'), textarea: c('textarea'), input: c('input'), grid: c('[role=grid]'), tabindex: c('[tabindex]') };
+            }).catch((e) => String(e.message).slice(0, 80)) : 'no frame';
+            probe = { top, inner };
             break;
           }
           case 'wait':
@@ -105,6 +125,7 @@ function safe(f) {
         arg: s.url ?? s.key ?? s.text ?? s.command ?? s.ms ?? null,
         note: s.note ?? null,
         phrases,
+        probe,
         error,
       });
       flush({ complete: false });

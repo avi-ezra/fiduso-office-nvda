@@ -33,9 +33,18 @@
       "ms": 4000
     },
     {
+      "action": "probe",
+      "note": "מיקוד ואלמנטים לפני הקשות"
+    },
+    {
       "action": "press",
       "key": "Alt+Shift+Q",
       "note": "הקראת מיקום"
+    },
+    {
+      "action": "type",
+      "text": "hello world ",
+      "note": "אותיות לטיניות, לבדיקת הד הקלדה"
     },
     {
       "action": "type",
@@ -90,6 +99,10 @@
     {
       "action": "wait",
       "ms": 4000
+    },
+    {
+      "action": "probe",
+      "note": "מיקוד ואלמנטים לפני הקשות"
     },
     {
       "action": "nvda",
@@ -148,6 +161,10 @@
       "ms": 4000
     },
     {
+      "action": "probe",
+      "note": "מיקוד ואלמנטים לפני הקשות"
+    },
+    {
       "action": "press",
       "key": "Alt+Shift+V",
       "note": "תצוגת קריאה של השקפים"
@@ -159,6 +176,18 @@
     {
       "action": "press",
       "key": "Escape"
+    },
+    {
+      "action": "probe",
+      "note": "מיקוד אחרי סגירת תצוגת הקריאה"
+    },
+    {
+      "action": "nvda",
+      "command": "toggleFocus",
+      "note": "מעבר למצב מיקוד לפני Alt+Shift+T"
+    },
+    {
+      "action": "probe"
     },
     {
       "action": "press",
