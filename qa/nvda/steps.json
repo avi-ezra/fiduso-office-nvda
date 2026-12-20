@@ -109,11 +109,6 @@
       "note": "מיקוד ואלמנטים לפני הקשות"
     },
     {
-      "action": "nvda",
-      "command": "toggleFocus",
-      "note": "מעבר למצב מיקוד"
-    },
-    {
       "action": "press",
       "key": "Alt+Shift+Q"
     },
@@ -188,11 +183,6 @@
     {
       "action": "probe",
       "note": "מיקוד אחרי סגירת תצוגת הקריאה"
-    },
-    {
-      "action": "nvda",
-      "command": "toggleFocus",
-      "note": "מעבר למצב מיקוד לפני Alt+Shift+T"
     },
     {
       "action": "probe"
