@@ -26,7 +26,9 @@ jobs:
           npm install --no-audit --no-fund @guidepup/guidepup@0.41.0 @guidepup/setup@0.30.0 @guidepup/playwright@0.22.0 playwright@1.66.1
           npx playwright install chromium
       - name: הכנת NVDA
-        run: npx @guidepup/setup setup --ci
+        run: |
+          npx @guidepup/setup setup --ci
+          npx @guidepup/setup install nvda
       - name: כניסה כחשבון הבדיקה
         env:
           OFFICE_QA13_JSON: ${{ secrets.OFFICE_QA13_JSON }}
