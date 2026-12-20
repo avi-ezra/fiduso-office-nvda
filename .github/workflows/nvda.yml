@@ -1,0 +1,47 @@
+name: nvda
+
+# בדיקת קורא מסך NVDA אמיתי מול office.fiduso.net. הפעלה ידנית בלבד.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nvda:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+        working-directory: qa/nvda
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: התקנת תלויות
+        run: |
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund @guidepup/guidepup@0.41.0 @guidepup/setup@0.30.0 @guidepup/playwright@0.22.0 playwright@1.66.1
+          npx playwright install chromium
+      - name: הכנת NVDA
+        run: npx @guidepup/setup --ci
+      - name: כניסה כחשבון הבדיקה
+        env:
+          OFFICE_QA13_JSON: ${{ secrets.OFFICE_QA13_JSON }}
+        run: node login.js "$PWD/state.json"
+      - name: הרצת NVDA
+        env:
+          STORAGE_STATE: ${{ github.workspace }}/qa/nvda/state.json
+        run: node run.js steps.json out 2>&1 | tee run.log
+      - name: העלאת תוצאות
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nvda-results
+          path: |
+            qa/nvda/out/
+            qa/nvda/run.log
+            qa/nvda/login-fail.png
+          if-no-files-found: warn

@@ -1,0 +1,4 @@
+node_modules/
+qa/nvda/state.json
+qa/nvda/out/
+qa/nvda/run.log
