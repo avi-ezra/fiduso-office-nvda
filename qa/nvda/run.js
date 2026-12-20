@@ -68,6 +68,17 @@ function safe(f) {
           case 'type':
             await nvda.type(s.text);
             break;
+          case 'clickCanvas': {
+            // הקלקה על קנבס העורך (בתוך מסגרת הרנדרר) כדי שהמיקוד יהיה בעורך לפני הקשות מקשים
+            let fr = null;
+            for (let k = 0; k < 60 && !fr; k++) {
+              fr = page.frames().find((f) => f.url().includes('office-renderer')) || null;
+              if (!fr) await sleep(1000);
+            }
+            if (!fr) throw new Error('no renderer frame');
+            await fr.locator('canvas').first().click({ position: { x: s.x ?? 200, y: s.y ?? 300 }, timeout: 30000 });
+            break;
+          }
           case 'wait':
             await sleep(s.ms ?? 1000);
             break;
