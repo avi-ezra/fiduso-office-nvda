@@ -110,6 +110,42 @@
     },
     {
       "action": "press",
+      "key": "ArrowDown",
+      "note": "ניווט תאים, צפוי A2"
+    },
+    {
+      "action": "probe",
+      "note": "תא פעיל צפוי A2"
+    },
+    {
+      "action": "press",
+      "key": "ArrowRight",
+      "note": "ניווט תאים, צפוי B2"
+    },
+    {
+      "action": "probe",
+      "note": "תא פעיל צפוי B2"
+    },
+    {
+      "action": "press",
+      "key": "ArrowUp",
+      "note": "ניווט תאים, צפוי B1"
+    },
+    {
+      "action": "probe",
+      "note": "תא פעיל צפוי B1"
+    },
+    {
+      "action": "press",
+      "key": "ArrowLeft",
+      "note": "ניווט תאים, צפוי A1"
+    },
+    {
+      "action": "probe",
+      "note": "תא פעיל צפוי A1"
+    },
+    {
+      "action": "press",
       "key": "Alt+Shift+Q"
     },
     {
