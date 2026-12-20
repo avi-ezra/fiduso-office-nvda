@@ -117,12 +117,20 @@
       "text": "7"
     },
     {
+      "action": "probe",
+      "note": "האם 7 נכנס לתא, ואיפה המיקוד"
+    },
+    {
       "action": "press",
       "key": "ArrowDown"
     },
     {
       "action": "press",
       "key": "F2"
+    },
+    {
+      "action": "probe",
+      "note": "אחרי F2"
     },
     {
       "action": "press",

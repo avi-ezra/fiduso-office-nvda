@@ -94,8 +94,14 @@ function safe(f) {
             const inner = fr ? await fr.evaluate(() => {
               const a = document.activeElement;
               const c = (q) => document.querySelectorAll(q).length;
-              return { active: a ? a.tagName + '#' + a.id + '[' + (a.getAttribute('role') || '') + ']' : null, hasFocus: document.hasFocus(), canvas: c('canvas'), textarea: c('textarea'), input: c('input'), grid: c('[role=grid]'), tabindex: c('[tabindex]') };
+              return { active: a ? a.tagName + '#' + a.id + '[' + (a.getAttribute('role') || '') + ']' : null, hasFocus: document.hasFocus(), inspect: null, canvas: c('canvas'), textarea: c('textarea'), input: c('input'), grid: c('[role=grid]'), tabindex: c('[tabindex]') };
             }).catch((e) => String(e.message).slice(0, 80)) : 'no frame';
+            if (fr && inner && typeof inner === 'object') {
+              inner.inspect = await fr.evaluate(async () => {
+                const e = window.gridcraft || window.wordcraft || window.deckcraft;
+                try { return JSON.stringify(await e.request('document.inspect', {})).slice(0, 400); } catch (x) { return 'inspect failed: ' + String(x && x.message).slice(0, 80); }
+              }).catch(() => null);
+            }
             probe = { top, inner };
             break;
           }
