@@ -78,7 +78,7 @@ function safe(f) {
               if (!fr) await sleep(1000);
             }
             if (!fr) throw new Error('no renderer frame');
-            const pos = { x: s.x ?? 200, y: s.y ?? 300 };
+            const pos = { x: s.x ?? 200, y: s.y ?? 100 };
             let done = false;
             for (const sel of s.selector ? [s.selector] : ['canvas', '[role=grid]', '[tabindex]', 'body']) {
               const loc = fr.locator(sel).first();

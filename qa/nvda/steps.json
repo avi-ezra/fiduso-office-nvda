@@ -69,6 +69,10 @@
       "note": "סרגל כלים"
     },
     {
+      "action": "probe",
+      "note": "האם המיקוד עבר לסרגל הכלים אחרי Alt+Shift+T"
+    },
+    {
       "action": "press",
       "key": "ArrowRight"
     },
@@ -142,6 +146,10 @@
       "key": "Alt+Shift+T"
     },
     {
+      "action": "probe",
+      "note": "האם המיקוד עבר לסרגל הכלים אחרי Alt+Shift+T"
+    },
+    {
       "action": "press",
       "key": "Escape",
       "shot": true
@@ -192,6 +200,10 @@
     {
       "action": "press",
       "key": "Alt+Shift+T"
+    },
+    {
+      "action": "probe",
+      "note": "האם המיקוד עבר לסרגל הכלים אחרי Alt+Shift+T"
     },
     {
       "action": "press",
